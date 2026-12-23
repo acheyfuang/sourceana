@@ -12,14 +12,14 @@ jobs:
       matrix:
         python-version: ['3.10', '3.14']
     steps:
-      - name: Checkout repository
+      # actions/checkout failed on this repo because it uses SHA-256 commit IDs
+      - name: Check out the code
         run: |
-          git clone --depth=1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
-
+          git init --object-format=sha256
+          git fetch --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_REF"
+          git checkout FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-
       - run: pip install .
-
       - run: python -m unittest discover -v tests
