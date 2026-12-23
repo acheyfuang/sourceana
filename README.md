@@ -6,7 +6,7 @@ Sourceana finds what a website gives away in its own source code. It reads the p
 
 *Report from the demo shop included in this repo. All the keys and passwords are fake.*
 
-I built the first version in November 2025 as a single script. In December 2026, while putting my older projects on GitHub, I came back to it, fixed its bugs and extended it. Source maps, endpoints, severity levels, scan comparison and the tests are from that second round.
+I built the [first version](old/source_analyzer.py) in November 2025 as a single script. In December 2026, while putting my older projects on GitHub, I came back to it, fixed its bugs and extended it. Source maps, endpoints, severity levels, scan comparison and the tests are from that second round.
 
 ## Install
 
@@ -96,7 +96,7 @@ Custom headers only go to the host you're scanning, even when a page loads scrip
 
 ## How the code is organized
 
-The code is in the `sourceana` folder. Running the command starts `main()` in `cli.py`.
+The code is in the `sourceana` folder. Running the command starts `main()` in `cli.py`. The `old` folder has the 2025 script, bugs included. Only some leftover comments were removed. The tool doesn't use it.
 
 | File | What it does |
 | --- | --- |
