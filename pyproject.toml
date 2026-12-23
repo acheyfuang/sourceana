@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sourceana"
+description = "Find what a website gives away in its own source code"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["requests", "beautifulsoup4"]
+dynamic = ["version"]
+
+[project.scripts]
+sourceana = "sourceana.cli:main"
+
+[tool.setuptools]
+packages = ["sourceana"]
+
+[tool.setuptools.dynamic]
+version = { attr = "sourceana.__version__" }
